@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" class="light" data-scrapbook-source="https://vault.echo-protocol.xyz/airdrop" data-scrapbook-create="20250806030547943">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bridge, Restake and Earn Yield from BTC assets on Move">
+    <meta name="twitter:image" content="https://www.echo-protocol.xyz/images/home/echo-view.png?v=2">
+    <title>Echo Protocol</title>
+    <link rel="stylesheet" href="index-Dy4L6ohj.css">
+    <style type="text/css">
+      [data-vaul-drawer] {
+        touch-action: none;
+        will-change: transform;
+        transition: transform .5s cubic-bezier(.32, .72, 0, 1);
+        animation-duration: .5s;
+        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1)
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=bottom][data-state=open] {
+        animation-name: slideFromBottom
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=bottom][data-state=closed] {
+        animation-name: slideToBottom
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=top][data-state=open] {
+        animation-name: slideFromTop
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=top][data-state=closed] {
+        animation-name: slideToTop
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=left][data-state=open] {
+        animation-name: slideFromLeft
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=left][data-state=closed] {
+        animation-name: slideToLeft
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=right][data-state=open] {
+        animation-name: slideFromRight
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=false][data-vaul-drawer-direction=right][data-state=closed] {
+        animation-name: slideToRight
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=bottom] {
+        transform: translate3d(0, 100%, 0)
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=top] {
+        transform: translate3d(0, -100%, 0)
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=left] {
+        transform: translate3d(-100%, 0, 0)
+      }
+
+      [data-vaul-drawer][data-vaul-snap-points=true][data-vaul-drawer-direction=right] {
+        transform: translate3d(100%, 0, 0)
+      }
+
+      [data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=top] {
+        transform: translate3d(0, var(--snap-point-height, 0), 0)
+      }
+
+      [data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=bottom] {
+        transform: translate3d(0, var(--snap-point-height, 0), 0)
+      }
+
+      [data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=left] {
+        transform: translate3d(var(--snap-point-height, 0), 0, 0)
+      }
+
+      [data-vaul-drawer][data-vaul-delayed-snap-points=true][data-vaul-drawer-direction=right] {
+        transform: translate3d(var(--snap-point-height, 0), 0, 0)
+      }
+
+      [data-vaul-overlay][data-vaul-snap-points=false] {
+        animation-duration: .5s;
+        animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1)
+      }
+
+      [data-vaul-overlay][data-vaul-snap-points=false][data-state=open] {
+        animation-name: fadeIn
+      }
+
+      [data-vaul-overlay][data-state=closed] {
+        animation-name: fadeOut
+      }
+
+      [data-vaul-overlay][data-vaul-snap-points=true] {
+        opacity: 0;
+        transition: opacity .5s cubic-bezier(.32, .72, 0, 1)
+      }
+
+      [data-vaul-overlay][data-vaul-snap-points=true] {
+        opacity: 1
+      }
+
+      [data-vaul-drawer]:not([data-vaul-custom-container=true])::after {
+        content: '';
+        position: absolute;
+        background: inherit;
+        background-color: inherit
+      }
+
+      [data-vaul-drawer][data-vaul-drawer-direction=top]::after {
+        top: initial;
+        bottom: 100%;
+        left: 0;
+        right: 0;
+        height: 200%
+      }
+
+      [data-vaul-drawer][data-vaul-drawer-direction=bottom]::after {
+        top: 100%;
+        bottom: initial;
+        left: 0;
+        right: 0;
+        height: 200%
+      }
+
+      [data-vaul-drawer][data-vaul-drawer-direction=left]::after {
+        left: initial;
+        right: 100%;
+        top: 0;
+        bottom: 0;
+        width: 200%
+      }
+
+      [data-vaul-drawer][data-vaul-drawer-direction=right]::after {
+        left: 100%;
+        right: initial;
+        top: 0;
+        bottom: 0;
+        width: 200%
+      }
+
+      [data-vaul-overlay][data-vaul-snap-points=true]:not([data-vaul-snap-points-overlay=true]):not([data-state=closed]) {
+        opacity: 0
+      }
+
+      [data-vaul-overlay][data-vaul-snap-points-overlay=true] {
+        opacity: 1
+      }
+
+      [data-vaul-handle] {
+        display: block;
+        position: relative;
+        opacity: .7;
+        background: #e2e2e4;
+        margin-left: auto;
+        margin-right: auto;
+        height: 5px;
+        width: 32px;
+        border-radius: 1rem;
+        touch-action: pan-y
+      }
+
+      [data-vaul-handle]:active,
+      [data-vaul-handle]:hover {
+        opacity: 1
+      }
+
+      [data-vaul-handle-hitarea] {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: max(100%, 2.75rem);
+        height: max(100%, 2.75rem);
+        touch-action: inherit
+      }
+
+      @media (hover:hover) and (pointer:fine) {
+        [data-vaul-drawer] {
+          user-select: none
+        }
+      }
+
+      @media (pointer:fine) {
+        [data-vaul-handle-hitarea]: {
+          width: 100%;
+          height: 100%
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0
+        }
+
+        to {
+          opacity: 1
+        }
+      }
+
+      @keyframes fadeOut {
+        to {
+          opacity: 0
+        }
+      }
+
+      @keyframes slideFromBottom {
+        from {
+          transform: translate3d(0, 100%, 0)
+        }
+
+        to {
+          transform: translate3d(0, 0, 0)
+        }
+      }
+
+      @keyframes slideToBottom {
+        to {
+          transform: translate3d(0, 100%, 0)
+        }
+      }
+
+      @keyframes slideFromTop {
+        from {
+          transform: translate3d(0, -100%, 0)
+        }
+
+        to {
+          transform: translate3d(0, 0, 0)
+        }
+      }
+
+      @keyframes slideToTop {
+        to {
+          transform: translate3d(0, -100%, 0)
+        }
+      }
+
+      @keyframes slideFromLeft {
+        from {
+          transform: translate3d(-100%, 0, 0)
+        }
+
+        to {
+          transform: translate3d(0, 0, 0)
+        }
+      }
+
+      @keyframes slideToLeft {
+        to {
+          transform: translate3d(-100%, 0, 0)
+        }
+      }
+
+      @keyframes slideFromRight {
+        from {
+          transform: translate3d(100%, 0, 0)
+        }
+
+        to {
+          transform: translate3d(0, 0, 0)
+        }
+      }
+
+      @keyframes slideToRight {
+        to {
+          transform: translate3d(100%, 0, 0)
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div data-rk="">
+        <style>
+          [data-rk] {
+            --rk-blurs-modalOverlay: blur(0px);
+            --rk-fonts-body: SFRounded, ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            --rk-radii-actionButton: 9999px;
+            --rk-radii-connectButton: 12px;
+            --rk-radii-menuButton: 12px;
+            --rk-radii-modal: 24px;
+            --rk-radii-modalMobile: 28px;
+            --rk-colors-accentColor: #0E76FD;
+            --rk-colors-accentColorForeground: #FFF;
+            --rk-colors-actionButtonBorder: rgba(0, 0, 0, 0.04);
+            --rk-colors-actionButtonBorderMobile: rgba(0, 0, 0, 0.06);
+            --rk-colors-actionButtonSecondaryBackground: rgba(0, 0, 0, 0.06);
+            --rk-colors-closeButton: rgba(60, 66, 66, 0.8);
+            --rk-colors-closeButtonBackground: rgba(0, 0, 0, 0.06);
+            --rk-colors-connectButtonBackground: #FFF;
+            --rk-colors-connectButtonBackgroundError: #FF494A;
+            --rk-colors-connectButtonInnerBackground: linear-gradient(0deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.06));
+            --rk-colors-connectButtonText: #25292E;
+            --rk-colors-connectButtonTextError: #FFF;
+            --rk-colors-connectionIndicator: #30E000;
+            --rk-colors-downloadBottomCardBackground: linear-gradient(126deg, rgba(255, 255, 255, 0) 9.49%, rgba(171, 171, 171, 0.04) 71.04%), #FFFFFF;
+            --rk-colors-downloadTopCardBackground: linear-gradient(126deg, rgba(171, 171, 171, 0.2) 9.49%, rgba(255, 255, 255, 0) 71.04%), #FFFFFF;
+            --rk-colors-error: #FF494A;
+            --rk-colors-generalBorder: rgba(0, 0, 0, 0.06);
+            --rk-colors-generalBorderDim: rgba(0, 0, 0, 0.03);
+            --rk-colors-menuItemBackground: rgba(60, 66, 66, 0.1);
+            --rk-colors-modalBackdrop: rgba(0, 0, 0, 0.3);
+            --rk-colors-modalBackground: #FFF;
+            --rk-colors-modalBorder: transparent;
+            --rk-colors-modalText: #25292E;
+            --rk-colors-modalTextDim: rgba(60, 66, 66, 0.3);
+            --rk-colors-modalTextSecondary: rgba(60, 66, 66, 0.6);
+            --rk-colors-profileAction: #FFF;
+            --rk-colors-profileActionHover: rgba(255, 255, 255, 0.5);
+            --rk-colors-profileForeground: rgba(60, 66, 66, 0.06);
+            --rk-colors-selectedOptionBorder: rgba(60, 66, 66, 0.1);
+            --rk-colors-standby: #FFD641;
+            --rk-shadows-connectButton: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            --rk-shadows-dialog: 0px 8px 32px rgba(0, 0, 0, 0.32);
+            --rk-shadows-profileDetailsAction: 0px 2px 6px rgba(37, 41, 46, 0.04);
+            --rk-shadows-selectedOption: 0px 2px 6px rgba(0, 0, 0, 0.24);
+            --rk-shadows-selectedWallet: 0px 2px 6px rgba(0, 0, 0, 0.12);
+            --rk-shadows-walletLogo: 0px 2px 16px rgba(0, 0, 0, 0.16);
+          }
+        </style>
+        <div class="layout md:bg-[#F2F3F3]">
+          <header class="header md:h-[100px] h-[80px] !px-4 md:!px-[10px] py-3">
+            <div class="w-full h-full md:mx-auto flex justify-between">
+              <div class="flex md:h-[20px] h-[40px] items-center">
+                <svg class="md:hidden block" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M4 11.334H28M4 20.6673H28" stroke="white" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <img src="menu-open.svg" class="hidden md:block mr-[12px] cursor-pointer" alt="">
+                <a class="w-[250px] h-[16px] md:block hidden" href="./wallet/index.html">
+                  <img src="echo-vault-logo-DL6lYF2A.png" alt="Echo Protocol">
+                </a>
+              </div>
+              <div class="h-[50px] md:w-[250px] flex justify-end header-animate navbar-show">
+                <div class="connect-wallet" type="button" id="radix-:r0:" aria-haspopup="menu" aria-expanded="false" data-state="closed">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
+                    <path d="M16.6665 8.41732V6.50065C16.6665 5.56723 16.6665 5.10052 16.4848 4.744C16.3251 4.4304 16.0701 4.17543 15.7565 4.01564C15.4 3.83399 14.9333 3.83399 13.9998 3.83398H4.33317C3.39975 3.83398 2.93304 3.83398 2.57652 4.01564C2.26292 4.17543 2.00795 4.4304 1.84816 4.744C1.6665 5.10052 1.6665 5.56723 1.6665 6.50065V14.5006C1.6665 15.4341 1.6665 15.9008 1.84816 16.2573C2.00795 16.5709 2.26292 16.8259 2.57652 16.9857C2.93304 17.1673 3.39975 17.1673 4.33317 17.1673L13.9998 17.1673C14.9333 17.1673 15.4 17.1673 15.7565 16.9857C16.0701 16.8259 16.3251 16.5709 16.4848 16.2573C16.6665 15.9008 16.6665 15.4341 16.6665 14.5007V12.584M12.4998 10.5007C12.4998 10.1134 12.4998 9.91983 12.5319 9.75883C12.6634 9.09768 13.1802 8.58085 13.8414 8.44934C14.0024 8.41732 14.196 8.41732 14.5832 8.41732H16.2498C16.6371 8.41732 16.8307 8.41732 16.9917 8.44934C17.6528 8.58085 18.1696 9.09768 18.3011 9.75883C18.3332 9.91983 18.3332 10.1134 18.3332 10.5007C18.3332 10.8879 18.3332 11.0815 18.3011 11.2425C18.1696 11.9036 17.6528 12.4204 16.9917 12.552C16.8307 12.584 16.6371 12.584 16.2498 12.584H14.5832C14.196 12.584 14.0024 12.584 13.8414 12.552C13.1802 12.4204 12.6634 11.9036 12.5319 11.2425C12.4998 11.0815 12.4998 10.8879 12.4998 10.5007Z" stroke="white" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <a
+  href="./wallet/index.html"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-block font-bold font-inter leading-none px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+>
+  Connect Wallet
+</a>
+
+                </div>
+              </div>
+              <div class="menu-drawer md:hidden ">
+                <svg class="absolute top-[21px] right-[26px]" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                  <path d="M30 10L10 30" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M10 10L30 30" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <ul class="menu-list">
+                  <li class="">Echo Protocol</li>
+                  <li class="">Event</li>
+                  <li>X</li>
+                  <li>Discord</li>
+                  <li>Telegram</li>
+                  <li>GitBook</li>
+                  <li>Medium</li>
+                </ul>
+              </div>
+              <div class="menu-drawer p-4 md:hidden flex  backdrop-blur-sm">
+                <div class="flex flex-col">
+                  <div class="flex items-center mb-[66px]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                      <path d="M24 8L8 24M8 8L24 24" stroke="white" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <img src="a4c366422b1e7bbb98ff604fc55c7a025796e9f9.png" class="h-4 ml-4" alt="Echo Protocol">
+                  </div>
+                  <ul class="uppercase text-[48px] font-bold">
+                    <li class="font-atr condensed">Vaults</li>
+                    <li class="font-atr condensed">Strategy</li>
+                    <li class="font-atr condensed">
+                      <a href="https://lending.echo-protocol.xyz/" target="echo-lending" class="block w-full h-full">Lending</a>
+                    </li>
+                    <li class="font-atr condensed">Defi</li>
+                    <li class="font-atr condensed">my deposits</li>
+                    <li class="font-atr condensed">bridge</li>
+                    <li class="font-atr condensed">airdrop</li>
+                  </ul>
+                  <div class="w-full flex-1"></div>
+                  <div class="text-[20px] font-bold leading-none">
+                    <div>
+                      <a href="https://x.com/EchoProtocol_" target="x_echo">X</a>
+                    </div>
+                    <div class="my-4">
+                      <a href="https://discord.com/invite/echoprotocol" target="discord_echo">Discord</a>
+                    </div>
+                    <div class="mb-4">
+                      <a href="https://t.me/+A-4noJ54900xNmI9">Telegram</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1"></div>
+              </div>
+            </div>
+            <div class="hidden md:block"></div>
+          </header>
+          <div class="content md:mt-[100px] mt-[80px]  md:mx-auto">
+            <div class="text-white md:pb-[140px] pb-[200px] font-semibold tracking-tighter px-[16px] md:px-0">
+              <h2 class="text-[40px] font-atr uppercase ultra-expanded text-center leading-[36px] md:leading-[29px] pt-[28px] md:pt-[50px] mb-[68px] md:mb-[50px]">echo airdrop v2</h2>
+              <p class="md:w-[600px] text-center white-05 tracking-tighter font-semibold mb-[30px] mx-auto">Click the button in the top right corner to connect your Aptos, Solana, Morph, Hemi, Trust, Metamask or Movement chain wallet and check your airdrop eligibility.</p>
+              <div class="md:flex justify-center gap-[40px]">
+                <div class="md:w-[450px] bg-[#222222] rounded-[16px] h-auto md:h-[385px] py-[24px] px-[16px] md:px-[24px]">
+                  <div class="flex h-[44px] justify-between items-center pb-[20px] border-b-[1px] border-[rgba(255,255,255,0.3)] box-content">
+                    <span class="text-[24px] tracking-tighter">Wallet</span>
+                  </div>
+                  <div class="flex items-center leading-[29px] text-[24px] mt-[25px] tracking-tighter">
+                    <p class="w-[145px]">Echo Points</p>
+                    <p class="text-[rgba(255,255,255,0.75)]">0</p>
+                  </div>
+                  <div class="flex items-center leading-[29px] text-[24px] mt-[30px] tracking-tighter">
+                    <p class="w-[145px]">Points Tier</p>
+                    <p class="text-[rgba(255,255,255,0.75)]">--</p>
+                  </div>
+                  <p class="mt-[30px] uppercase white-05 tracking-tighter font-semibold mb-[5px]"></p>
+                  <div class="flex items-center leading-[29px] text-[24px] tracking-tighter">
+                    <p class="w-[145px]">My Airdrop</p>
+                    <p class="text-[#FF9326] text-[28px]">0 ECHO</p>
+                  </div>
+                  <div class="mt-[15px] border-l-[4px] border-[rgba(255,255,255,0.2)] pl-[20px]">
+                    <div class="flex items-center leading-[19px]">
+                      <p class="w-[123px] tracking-tighter text-[rgba(255,255,255,0.75)]">Redeem Points</p>
+                      <p class="text-[rgba(255,147,38,0.75)]">0 ECHO</p>
+                    </div>
+                    <div class="flex items-center leading-[19px] mt-[10px]">
+                      <p class="w-[123px] tracking-tighter text-[rgba(255,255,255,0.75)]">Redeem Tier</p>
+                      <p class="text-[rgba(255,147,38,0.75)]">0 ECHO</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="md:w-[500px] bg-[#222222] rounded-[16px] md:h-[385px] py-[24px] px-[16px] md:px-[24px] mt-[38px] md:mt-0">
+                  <a
+  href="./wallet/index.html"
+  class="block max-w-max px-6 py-4 border border-white rounded-lg bg-black text-white text-[24px] uppercase font-atr leading-[18px] text-center transition duration-300 ease-in-out hover:shadow-white hover:shadow-[0_0_25px_5px_rgba(255,255,255,1)]"
+>
+  >>Claim Airdrop<<
+</a>
+
+                  <div class="false">
+                    <div class="flex md:h-[58px] text-[24px] opacity-50">
+                      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="16" fill="#EE593C"></rect>
+                        <path d="M21 11L11 21M11 11L21 21" stroke="#222222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                      <dl class="ml-[15px] md:ml-[20px] flex-1 md:flex-auto">
+                        <dt class="md:flex leading-[29px] text-[20px]">Amount <p class="ml-[15px] bg-[rgba(255,255,255,0.2)] text-[18px] leading-[31px] h-[29px] px-[10px] rounded-[99px] inline-block mt-[0px] md:mt-0">0 ECHO</p>
+                        </dt>
+                        <dd class="text-[20px] white-05 leading-[24px] mt-[5px] font-medium tracking-tighter"> Expired</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-[32px] mt-[68px] md:mt-[88px] mb-[40px] font-bold tracking-tighter text-center leading-[32px]">ABOUT AIRDROP</div>
+              <div class="md:w-[560px] m-auto tracking-tight">
+                <div data-orientation="vertical">
+                  <div data-state="closed" data-orientation="vertical" class="border-0 mb-[34px]">
+                    <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-controls="radix-:r9:" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-:r8:" class="flex-1 py-4 transition-all [&amp;[data-state=open]>svg]:rotate-180 group h-[25px] flex justify-between gap-[10px] items-center text-[18px] tracking-tight !py-0 font-medium leading-[25px] cursor-pointer" data-radix-collection-item="">
+                        <span>ECHO Airdrop Announcement</span>
+                        <svg class="group-data-[state=open]:hidden" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 19L12 7" stroke="white" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <svg class="hidden group-data-[state=open]:block" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </button>
+                    </h3>
+                    <div data-state="closed" id="radix-:r9:" role="region" aria-labelledby="radix-:r8:" data-orientation="vertical" class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down" style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width); --radix-collapsible-content-height: 86px; --radix-collapsible-content-width: 560px;" hidden=""></div>
+                  </div>
+                  <div data-state="closed" data-orientation="vertical" class="border-0 mb-[34px]">
+                    <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-controls="radix-:rb:" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-:ra:" class="flex-1 py-4 transition-all [&amp;[data-state=open]>svg]:rotate-180 group h-[25px] flex justify-between gap-[10px] items-center text-[18px] tracking-tight !py-0 font-medium leading-[25px] cursor-pointer" data-radix-collection-item="">
+                        <span>Snapshot Time</span>
+                        <svg class="group-data-[state=open]:hidden" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 19L12 7" stroke="white" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <svg class="hidden group-data-[state=open]:block" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </button>
+                    </h3>
+                    <div data-state="closed" id="radix-:rb:" role="region" aria-labelledby="radix-:ra:" data-orientation="vertical" class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down" style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width); --radix-collapsible-content-height: 46px; --radix-collapsible-content-width: 560px;" hidden=""></div>
+                  </div>
+                  <div data-state="closed" data-orientation="vertical" class="border-0 mb-[34px]">
+                    <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-controls="radix-:rd:" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-:rc:" class="flex-1 py-4 transition-all [&amp;[data-state=open]>svg]:rotate-180 group h-[25px] flex justify-between gap-[10px] items-center text-[18px] tracking-tight !py-0 font-medium leading-[25px] cursor-pointer" data-radix-collection-item="">
+                        <span>Airdrop Basis</span>
+                        <svg class="group-data-[state=open]:hidden" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 19L12 7" stroke="white" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <svg class="hidden group-data-[state=open]:block" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </button>
+                    </h3>
+                    <div data-state="closed" id="radix-:rd:" role="region" aria-labelledby="radix-:rc:" data-orientation="vertical" class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down" style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width); --radix-collapsible-content-height: 26px; --radix-collapsible-content-width: 560px;" hidden=""></div>
+                  </div>
+                  <div data-state="closed" data-orientation="vertical" class="border-0 mb-[34px]">
+                    <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-controls="radix-:rf:" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-:re:" class="flex-1 py-4 transition-all [&amp;[data-state=open]>svg]:rotate-180 group h-[25px] flex justify-between gap-[10px] items-center text-[18px] tracking-tight !py-0 font-medium leading-[25px] cursor-pointer" data-radix-collection-item="">
+                        <span>Airdrop Rules</span>
+                        <svg class="group-data-[state=open]:hidden" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 19L12 7" stroke="white" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <svg class="hidden group-data-[state=open]:block" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </button>
+                    </h3>
+                    <div data-state="closed" id="radix-:rf:" role="region" aria-labelledby="radix-:re:" data-orientation="vertical" class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down" style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width); --radix-collapsible-content-height: 286px; --radix-collapsible-content-width: 560px;" hidden=""></div>
+                  </div>
+                  <div data-state="closed" data-orientation="vertical" class="border-0 mb-[34px]">
+                    <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-controls="radix-:rh:" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-:rg:" class="flex-1 py-4 transition-all [&amp;[data-state=open]>svg]:rotate-180 group h-[25px] flex justify-between gap-[10px] items-center text-[18px] tracking-tight !py-0 font-medium leading-[25px] cursor-pointer" data-radix-collection-item="">
+                        <span>How to Claim</span>
+                        <svg class="group-data-[state=open]:hidden" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 19L12 7" stroke="white" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <svg class="hidden group-data-[state=open]:block" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 13L18 13" stroke="#808080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </button>
+                    </h3>
+                    <div data-state="closed" id="radix-:rh:" role="region" aria-labelledby="radix-:rg:" data-orientation="vertical" class="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down" style="--radix-accordion-content-height: var(--radix-collapsible-content-height); --radix-accordion-content-width: var(--radix-collapsible-content-width); --radix-collapsible-content-height: 96px; --radix-collapsible-content-width: 560px;" hidden=""></div>
+                  </div>
+                  <div data-state="closed" data-orientation="vertical" class="border-0 mb-[34px]">
+                    <h3 data-orientation="vertical" data-state="closed" class="flex"><button type="button" aria-controls="radix-:rj:" aria-expanded="false" data-state="closed" data-orientation="vertical" id="radix-:ri:" class="flex-1 py-4 transition-all [&amp;[data-state=open]>svg]:rotate-180 group h-[25px] flex justify-between gap-[10px] items-center text-[18px] tracking-tight !py-0 font-medium leading-[25px] cursor-pointer" data-radix-collection-item="">
+                        <span>For users outside Aptos:</span>
+                      </button>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pc-footer font-semibold hidden md:flex ">
+            <div class="md:max-w-[1440px] w-full mx-auto flex justify-between items-end">
+              <div class="leading-none flex flex-col md:flex-row select-none md:flex-nowrap flex-wrap">
+                <div class="flex">
+                  <div class="md:mr-[48px] mr-6 mb-6 md:mb-0 group w-[93px] md:w-auto">
+                    <div class="group-hover:text-white text-[14px] md:text-[16px] tracking-tighter">$353,114,006</div>
+                    <div class="md:text-[12px] text-[10px] mt-2 text-[rgba(255,255,255,0.2)] group-hover:text-[#FFFFFF80]">Total Value Locked</div>
+                  </div>
+                  <div class="md:mr-[48px] mb-6 md:mb-0 group">
+                    <div class="group-hover:text-white text-[14px] md:text-[16px] tracking-tighter">$284,928,592</div>
+                    <div class="md:text-[12px] text-[10px] mt-2 text-[rgba(255,255,255,0.2)] group-hover:text-[#FFFFFF80]">Aptos TVL</div>
+                  </div>
+                </div>
+                <div class="md:mr-[48px] mr-6 mb-6 md:mb-0 group">
+                  <div class="group-hover:text-white text-[14px] md:text-[16px] tracking-tighter">$108,792</div>
+                  <div class="md:text-[12px] text-[10px] mt-2 text-[rgba(255,255,255,0.2)] group-hover:text-[#FFFFFF80]">Solana TVL</div>
+                </div>
+                <div class="flex">
+                  <div class="md:mr-[48px] mr-6 mb-6 md:mb-0 group w-[93px] md:w-auto">
+                    <div class="group-hover:text-white text-[14px] md:text-[16px] tracking-tighter">$56,634,666</div>
+                    <div class="md:text-[12px] text-[10px] mt-2 text-[rgba(255,255,255,0.2)] group-hover:text-[#FFFFFF80]">Morph TVL</div>
+                  </div>
+                  <div class="md:mr-[48px] group">
+                    <div class="group-hover:text-white text-[14px] md:text-[16px] tracking-tighter">$670.02</div>
+                    <div class="md:text-[12px] text-[10px] mt-2 text-[rgba(255,255,255,0.2)] group-hover:text-[#FFFFFF80]">Hemi TVL</div>
+                  </div>
+                </div>
+                <div class="md:mr-[48px] mr-6 mb-6 md:mb-0 group">
+                  <div class="group-hover:text-white text-[14px] md:text-[16px] tracking-tighter">$11,441,286</div>
+                  <div class="md:text-[12px] text-[10px] mt-2 text-[rgba(255,255,255,0.2)] group-hover:text-[#FFFFFF80]">Movement TVL</div>
+                </div>
+              </div>
+              <div class="leading-none w-max flex items-center">
+                <div class="font-semibold tracking-tight flex items-center gap-[10px] mr-[50px]">
+                  <p class="text-[rgba(255,255,255,0.2)] text-[12px]">Audited by</p>
+                  <div class="flex items-center">
+                    <p class="flex items-center">
+                      <img src="certik-logo.svg" class="w-[20px] h-[20px] mr-[6px]" alt="">Certik
+                    </p>
+                    <p class="flex items-center mx-[16px]">
+                      <img src="cyfrin-logo.svg" class="w-[20px] h-[20px] mr-[6px]" alt="">Cyfrin
+                    </p>
+                    <p class="flex items-center">
+                      <img src="movebit-logo.svg" class="w-[20px] h-[20px] mr-[6px]" alt="">MoveBit
+                    </p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap flex-col md:flex-nowrap md:flex-row text-right text-[14px] md:text-[16px] font-semibold">
+                  <a href="https://x.com/EchoProtocol_" target="x_echo" class="md:mr-2 mb-3 md:mb-0 cursor-pointer hover:text-white">X</a>
+                  <a href="https://discord.com/invite/echoprotocol" target="discord_echo" class="md:mr-2 md:mb-0 mb-3 cursor-pointer hover:text-white">Discord</a>
+                  <a href="https://t.me/+A-4noJ54900xNmI9" target="tg_echo" class="cursor-pointer hover:text-white md:mb-0 mb-3">Telegram</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none;">
+          <ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse md:bottom-2 md:left-[calc(50%-280px)] sm:bottom-2 sm:right-0 sm:top-auto sm:flex-col [data-state='closed']:translate-x-[50%] [data-state='closed']:translate-y-[100%]"></ol>
+        </div>
+      </div>
+    </div>
+    <!-- 先注入 Buffer -->
+    <iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;" src="index_1.html"></iframe>
+  </body>
+</html>
